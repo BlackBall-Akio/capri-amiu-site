@@ -1,6 +1,6 @@
 // ======== the one line to change when the site is online ========
 // Where the APK is. On GitHub, upload it to a Release of your repository and put that link here:
-//   https://github.com/USERNAME/REPOSITORY/releases/latest/download/capri-android.apk
+//   https://github.com/USERNAME/REPOSITORY/releases/latest/download/Capri-AlMaaqal.apk
 // ("latest" always gives the newest release, so new versions need no change here.)
 const APK_URL = 'https://github.com/BlackBall-Akio/capri-amiu-site/releases/latest/download/Capri-AlMaaqal.apk';
 // ===================================================================
@@ -100,7 +100,7 @@ if (!isAndroid) document.getElementById('dlNote').textContent = 'أنت على �
 // ---------- how many downloads: GitHub counts each APK download; the sum of every release ----------
 (async () => {
   try {
-    const r = await fetch('https://api.github.com/repos/BlackBall-Akio/capri-android/releases?per_page=100');
+    const r = await fetch('https://api.github.com/repos/BlackBall-Akio/capri-amiu-site/releases?per_page=100');
     if (!r.ok) return;
     const total = (await r.json()).reduce((n, rel) => n + (rel.assets || []).reduce((m, x) => m + (x.download_count || 0), 0), 0);
     if (!total) return;
